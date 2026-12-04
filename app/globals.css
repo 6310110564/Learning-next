@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* พื้นหลังและข้อความ (โหมดสว่าง: โทน slate โมเดิร์น) */
+  --background: #f8fafc; /* slate-50: พื้นหลังหน้า */
+  --card: #ffffff; /* พื้นการ์ด, ช่อง input */
+  --border: #e2e8f0; /* slate-200: เส้นขอบการ์ด */
+  --border-subtle: #f1f5f9; /* slate-100: รางปุ่มกรอง, เส้นคั่นแถว */
+  --border-strong: #cbd5e1; /* slate-300: ขอบ input */
+  --muted: #64748b; /* slate-500: ข้อความรอง (label, หมวด, วันที่) */
+  --foreground: #0f172a; /* slate-900: ข้อความหลัก */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* สีหลัก (accent) */
+  --primary: #7c3aed; /* violet-600: โลโก้, ปุ่มบันทึก */
+  --primary-foreground: #fff; /* ตัวหนังสือบนปุ่มสีหลัก */
+  --accent-bg: rgba(124, 58, 237, 0.1);
+  --accent-border: rgba(124, 58, 237, 0.5);
+  --shadow: rgba(15, 23, 42, 0.04) 0 1px 3px, rgba(15, 23, 42, 0.12) 0 12px 24px -16px;
+
+  /* Navbar และปุ่ม */
+  --nav: #ffffff; /* แถบด้านบนสีขาว (โหมดมืดเป็นม่วง ดูด้านล่าง) */
+  --nav-foreground: #0f172a; /* ตัวหนังสือบน Navbar */
+  --success: #047857; /* emerald-700: ปุ่มเพิ่ม (ตัวหนังสือขาวอ่านชัด) */
+  --danger: #e11d48; /* rose-600: ปุ่มลด/ลบ */
+
+  /* สีความหมาย */
+  --income: #059669; /* emerald-600 */
+  --expense: #e11d48; /* rose-600 */
+
+  /* สีหมวด (ไอคอน/แถบ + พื้นไอคอน) */
+  --cat-food: #ea580c; /* orange-600 */
+  --cat-food-bg: #ffedd5; /* orange-100 */
+  --cat-travel: #0284c7; /* sky-600 */
+  --cat-travel-bg: #e0f2fe; /* sky-100 */
+  --cat-bills: #ca8a04; /* yellow-600 */
+  --cat-bills-bg: #fef9c3; /* yellow-100 */
+  --cat-shopping: #7c3aed; /* violet-600 */
+  --cat-shopping-bg: #ede9fe; /* violet-100 */
+  --cat-salary: #059669; /* emerald-600 */
+  --cat-salary-bg: #d1fae5; /* emerald-100 */
+
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #16171d;
+    --card: #1f2028;
+    --border: #2e303a;
+    --border-strong: #3d404c;
+    --border-subtle: #2e303a;
+    --nav: #6d28d9; /* violet-700: Navbar โหมดมืดแบบ react-1 */
+    --nav-foreground: #fff;
+    --muted: #9ca3af;
+    --foreground: #f3f4f6;
+
+    --primary: #c084fc;
+    --primary-foreground: #16171d;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+    --income: #4ade80; /* green-400 */
+    --expense: #f87171; /* red-400 */
+
+    --cat-food: #fb923c; /* orange-400 */
+    --cat-food-bg: #431407; /* orange-950 */
+    --cat-travel: #38bdf8; /* sky-400 */
+    --cat-travel-bg: #082f49; /* sky-950 */
+    --cat-bills: #facc15; /* yellow-400 */
+    --cat-bills-bg: #422006; /* yellow-950 */
+    --cat-shopping: #a78bfa; /* violet-400 */
+    --cat-shopping-bg: #2e1065; /* violet-950 */
+    --cat-salary: #34d399; /* emerald-400 */
+    --cat-salary-bg: #052e16; /* green-950 */
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-muted: var(--muted);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-border: var(--accent-border);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+
+  --color-cat-food: var(--cat-food);
+  --color-cat-food-bg: var(--cat-food-bg);
+  --color-cat-travel: var(--cat-travel);
+  --color-cat-travel-bg: var(--cat-travel-bg);
+  --color-cat-bills: var(--cat-bills);
+  --color-cat-bills-bg: var(--cat-bills-bg);
+  --color-cat-shopping: var(--cat-shopping);
+  --color-cat-shopping-bg: var(--cat-shopping-bg);
+  --color-cat-salary: var(--cat-salary);
+  --color-cat-salary-bg: var(--cat-salary-bg);
+
+  --shadow-card: var(--shadow);
+
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+/* อยู่ใน @layer base เพื่อให้คลาส Tailwind (เช่น text-2xl) ยัง override ได้ */
+@layer base {
+  html {
+    font-size: 18px;
+    line-height: 1.45;
+    letter-spacing: 0.18px;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 1024px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--muted);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2 {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.83em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--foreground);
+  }
 }
