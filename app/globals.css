@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  /* พื้นหลังและข้อความ (โหมดสว่าง: โทน slate โมเดิร์น) */
-  --background: #f8fafc; /* slate-50: พื้นหลังหน้า */
-  --card: #ffffff; /* พื้นการ์ด, ช่อง input */
-  --border: #e2e8f0; /* slate-200: เส้นขอบการ์ด */
-  --border-subtle: #f1f5f9; /* slate-100: รางปุ่มกรอง, เส้นคั่นแถว */
-  --border-strong: #cbd5e1; /* slate-300: ขอบ input */
-  --muted: #64748b; /* slate-500: ข้อความรอง (label, หมวด, วันที่) */
-  --foreground: #0f172a; /* slate-900: ข้อความหลัก */
+  /* พื้นหลังและข้อความ (โหมดสว่าง: มินิมอล กรมท่า-ทอง) */
+  --background: #f4f5f7; /* พื้นหลังหน้า */
+  --card: #ffffff; /* พื้นการ์ด, ช่อง input, ปุ่มที่เลือก */
+  --border: #e5e7eb; /* gray-200: เส้นขอบการ์ด, เส้นใต้ header */
+  --border-subtle: #f3f4f6; /* gray-100: รางปุ่มกรอง/สลับ, เส้นคั่นแถว */
+  --border-strong: #d1d5db; /* gray-300: ขอบ input */
+  --muted: #6b7280; /* gray-500: ข้อความรอง (label, หมวด, วันที่) */
+  --foreground: #1a2233; /* ข้อความหลัก (เกือบดำอมกรมท่า) */
 
-  /* สีหลัก (accent) */
-  --primary: #7c3aed; /* violet-600: โลโก้, ปุ่มบันทึก */
+  /* สีหลัก: กรมท่า */
+  --primary: #1f2f4d; /* โลโก้, ปุ่มบันทึก, แถบกราฟหมวด */
   --primary-foreground: #fff; /* ตัวหนังสือบนปุ่มสีหลัก */
-  --accent-bg: rgba(124, 58, 237, 0.1);
-  --accent-border: rgba(124, 58, 237, 0.5);
-  --shadow: rgba(15, 23, 42, 0.04) 0 1px 3px, rgba(15, 23, 42, 0.12) 0 12px 24px -16px;
+  --accent-bg: rgba(31, 47, 77, 0.08);
+  --accent-border: rgba(31, 47, 77, 0.4);
+  --shadow: rgba(17, 24, 39, 0.1) 0 1px 2px; /* เงาเบามาก ใช้กับปุ่มที่เลือก */
+
+  /* การ์ดสีเข้มตัด (การ์ดคงเหลือ) */
+  --inverse: #1f2f4d; /* พื้นการ์ดเข้ม */
+  --inverse-foreground: #ffffff; /* ตัวเลขบนการ์ดเข้ม */
+  --inverse-muted: #cbd5e1; /* ข้อความรองบนการ์ดเข้ม */
+  --inverse-track: #3b4a66; /* รางแถบเปอร์เซ็นต์บนการ์ดเข้ม */
+  --highlight: #d4a73a; /* ทอง: แถบเปอร์เซ็นต์ */
 
   /* Navbar และปุ่ม */
-  --nav: #ffffff; /* แถบด้านบนสีขาว (โหมดมืดเป็นม่วง ดูด้านล่าง) */
-  --nav-foreground: #0f172a; /* ตัวหนังสือบน Navbar */
-  --success: #047857; /* emerald-700: ปุ่มเพิ่ม (ตัวหนังสือขาวอ่านชัด) */
-  --danger: #e11d48; /* rose-600: ปุ่มลด/ลบ */
+  --nav: transparent; /* header ไม่มีพื้น ใช้เส้นใต้แทน (โหมดมืดเป็นม่วง) */
+  --nav-foreground: #1a2233;
+  --success: #047857; /* emerald-700: ปุ่มเพิ่ม */
+  --danger: #b91c1c; /* red-700: ปุ่มลด/ลบ */
 
   /* สีความหมาย */
-  --income: #059669; /* emerald-600 */
-  --expense: #e11d48; /* rose-600 */
+  --income: #2c4a72; /* กรมท่าอ่อน */
+  --expense: #8a6a14; /* ทองเข้ม (อ่านชัดบนพื้นขาว) */
 
   /* สีหมวด (ไอคอน/แถบ + พื้นไอคอน) */
   --cat-food: #ea580c; /* orange-600 */
@@ -51,6 +58,12 @@
     --border-subtle: #2e303a;
     --nav: #6d28d9; /* violet-700: Navbar โหมดมืดแบบ react-1 */
     --nav-foreground: #fff;
+
+    --inverse: #f3f4f6; /* โหมดมืด: การ์ดตัดเป็นสีสว่างแทน */
+    --inverse-foreground: #16171d;
+    --inverse-muted: #4b5563;
+    --inverse-track: #d1d5db;
+    --highlight: #fbbf24;
     --muted: #9ca3af;
     --foreground: #f3f4f6;
 
@@ -89,6 +102,11 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent-bg: var(--accent-bg);
   --color-accent-border: var(--accent-border);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-track: var(--inverse-track);
+  --color-highlight: var(--highlight);
   --color-nav: var(--nav);
   --color-nav-foreground: var(--nav-foreground);
   --color-success: var(--success);
@@ -109,8 +127,8 @@
 
   --shadow-card: var(--shadow);
 
-  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
+  --font-sans: var(--font-plex-thai), system-ui, "Segoe UI", Roboto, sans-serif; /* โหลดจาก layout.tsx */
+  --font-mono: var(--font-geist-mono), ui-monospace, Consolas, monospace;
 }
 
 /* อยู่ใน @layer base เพื่อให้คลาส Tailwind (เช่น text-2xl) ยัง override ได้ */
