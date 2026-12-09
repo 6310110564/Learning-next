@@ -4,11 +4,11 @@ import PercentBar from "../Common/PercentBar";
 import type { PlanRow } from "../../types/plan";
 import { TypeBadge, getBalances, money, togglePaid, type PlanHandlers } from "./PlanFields";
 
-type PlanCardListProps = Pick<PlanHandlers, "onChange" | "onEdit"> & {
+type PlanCardListProps = Pick<PlanHandlers, "onChange" | "onEdit" | "onDelete"> & {
   rows: PlanRow[];
 };
 
-export default function PlanCardList({ rows, onChange, onEdit }: PlanCardListProps) {
+export default function PlanCardList({ rows, onChange, onEdit, onDelete }: PlanCardListProps) {
   const balances = getBalances(rows);
   const totalIncome = rows.reduce((sum, r) => sum + r.income, 0);
   const totalExpense = rows.reduce((sum, r) => sum + r.expense, 0);
@@ -66,9 +66,19 @@ export default function PlanCardList({ rows, onChange, onEdit }: PlanCardListPro
               </div>
             )}
 
-            <div className="mt-2 text-right">
+            {/* ปุ่ม แก้ไข / ลบ */}
+            <div className="mt-2 flex justify-end gap-4">
               <button onClick={() => onEdit(row.id)} className="text-xs text-muted hover:text-foreground">
                 แก้ไข
+              </button>
+              <button
+                onClick={() => {
+                  // ถามก่อนลบ กันกดโดนบนมือถือ
+                  if (confirm(`ลบ "${row.title || "รายการนี้"}" ใช่มั้ย?`)) onDelete(row.id);
+                }}
+                className="text-xs text-danger hover:underline"
+              >
+                ลบ
               </button>
             </div>
           </Card>

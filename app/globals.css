@@ -149,6 +149,20 @@
     }
   }
 
+  /* มือถือ: ลดขนาดฐาน → ตัวอักษร/ระยะห่าง/ขนาดกล่อง (หน่วย rem) เล็กลงทั้งเว็บ */
+  @media (max-width: 640px) {
+    html {
+      font-size: 14px;
+    }
+
+    /* แต่ช่องกรอกต้อง >= 16px ไม่งั้น iPhone จะซูมหน้าจออัตโนมัติตอนแตะช่อง */
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
   body {
     background: var(--background);
     color: var(--muted);

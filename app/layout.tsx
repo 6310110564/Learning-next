@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { IBM_Plex_Sans_Thai, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Layouts/Navbar";
+import DevBanner from "./components/Layouts/DevBanner";
 import { PlanProvider } from "./lib/PlanContext";
 import { TransactionProvider } from "./lib/TransactionContext";
 
@@ -32,7 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <PlanProvider>
           <TransactionProvider>
-            <Navbar />
+            <DevBanner />
+            {/* Navbar อ่านเดือนจาก URL จึงต้องอยู่ใน Suspense — fallback สูงเท่า navbar กันหน้ากระตุก */}
+            <Suspense fallback={<div className="h-16 border-b border-border" />}>
+              <Navbar />
+            </Suspense>
             <div className="flex-1 p-4">
               {children}
             </div>
