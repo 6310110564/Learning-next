@@ -31,7 +31,6 @@ export function useStoredState<T>(key: string, initial: T) {
     });
   };
 
-  // ล้างกลับเป็นค่าเริ่มต้น
   const reset = () => {
     localStorage.removeItem(key);
     setValue(initial);
