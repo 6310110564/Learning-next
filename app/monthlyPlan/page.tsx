@@ -3,39 +3,25 @@
 import { useState } from "react";
 import PlanCard from "../components/Card/PlanCard";
 import PlanTable from "../components/Plan/PlanTable";
-import { MOCK_PLAN_ROWS } from "../lib/plan";
-import type { PlanRow } from "../types/plan";
+import PlanCardList from "../components/Plan/PlanCardList";
+import PlanEditModal from "../components/Plan/PlanEditModal";
+import { usePlan } from "../lib/PlanContext";
 
 const baht = (n: number) => `฿${n.toLocaleString("th-TH")}`;
 
 export default function MonthlyPlanPage() {
-  const [rows, setRows] = useState<PlanRow[]>(MOCK_PLAN_ROWS);
+  // ข้อมูลแผนมาจาก PlanProvider (แชร์ทุกหน้า + บันทึกลง localStorage)
+  const { rows, addRow: addPlanRow, updateRow, deleteRow: deletePlanRow } = usePlan();
   const [editingId, setEditingId] = useState<string | null>(null);
 
   // ---------- จัดการบรรทัด ----------
   const addRow = () => {
-    const newRow: PlanRow = {
-      id: crypto.randomUUID(),
-      title: "",
-      kind: "once",
-      category: "",
-      income: 0,
-      expense: 0,
-      paid: false,
-    };
-    // แทรกก่อนบรรทัด "งบ" เพื่อให้งบอยู่ท้ายตารางเสมอ
-    const budgetIndex = rows.findIndex((r) => r.kind === "budget");
-    const at = budgetIndex === -1 ? rows.length : budgetIndex;
-    setRows([...rows.slice(0, at), newRow, ...rows.slice(at)]);
-    setEditingId(newRow.id); // เปิดโหมดแก้ไขให้กรอกเลย
-  };
-
-  const updateRow = (id: string, changes: Partial<PlanRow>) => {
-    setRows(rows.map((r) => (r.id === id ? { ...r, ...changes } : r)));
+    const id = addPlanRow();
+    setEditingId(id); // เปิดโหมดแก้ไขให้กรอกเลย
   };
 
   const deleteRow = (id: string) => {
-    setRows(rows.filter((r) => r.id !== id));
+    deletePlanRow(id);
     setEditingId(null);
   };
 
@@ -96,8 +82,21 @@ export default function MonthlyPlanPage() {
         />
       </div>
 
-      {/* ตารางแผน */}
-      <PlanTable rows={rows} editingId={editingId} onChange={updateRow} onEdit={setEditingId} onDelete={deleteRow} />
+      {/* จอใหญ่: ตาราง (แก้ไขในแถว) */}
+      <div className="mt-4 hidden md:block">
+        <PlanTable rows={rows} editingId={editingId} onChange={updateRow} onEdit={setEditingId} onDelete={deleteRow} />
+      </div>
+
+      {/* มือถือ: การ์ด + modal แก้ไข */}
+      <div className="mt-4 md:hidden">
+        <PlanCardList rows={rows} onChange={updateRow} onEdit={setEditingId} />
+        <PlanEditModal
+          row={rows.find((r) => r.id === editingId)}
+          onChange={updateRow}
+          onEdit={setEditingId}
+          onDelete={deleteRow}
+        />
+      </div>
     </div>
   );
 }

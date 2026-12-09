@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans_Thai, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Layouts/Navbar";
+import { PlanProvider } from "./lib/PlanContext";
+import { TransactionProvider } from "./lib/TransactionContext";
 
 // ฟอนต์หลักของทั้งเว็บ (ไทย + อังกฤษ)
 const plexThai = IBM_Plex_Sans_Thai({
@@ -28,10 +30,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plexThai.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <div className="flex-1 p-4">
-          {children}
-        </div>
+        <PlanProvider>
+          <TransactionProvider>
+            <Navbar />
+            <div className="flex-1 p-4">
+              {children}
+            </div>
+          </TransactionProvider>
+        </PlanProvider>
       </body>
     </html>
   );

@@ -18,10 +18,6 @@ export const PLAN_CATEGORIES = [
 export const MOCK_PLAN_ROWS: PlanRow[] = [
   { id: "1", title: "เงินเดือน", kind: "once", category: "รายรับ", income: 25500, expense: 0, paid: true, paidDate: "2026-12-01" },
   { id: "2", title: "ประกันสังคม", kind: "once", category: "ประกัน", income: 0, expense: 875, paid: true, paidDate: "2026-12-01" },
-  { id: "3", title: "บัตร KTC", kind: "once", category: "หนี้บัตร", income: 0, expense: 2500, paid: true, paidDate: "2026-12-02" },
-  { id: "4", title: "บัตรกรุงศรี", kind: "once", category: "หนี้บัตร", income: 0, expense: 1000, paid: true, paidDate: "2026-12-02" },
-  { id: "5", title: "รถยนต์", kind: "once", category: "ยานพาหนะ", income: 0, expense: 9473, paid: true, paidDate: "2026-12-03" },
-  { id: "6", title: "ทำฟัน", kind: "once", category: "สุขภาพ", income: 0, expense: 1560, paid: false },
   { id: "7", title: "ค่าไฟ", kind: "once", category: "บิล", income: 0, expense: 1500, paid: true, paidDate: "2026-12-05" },
   { id: "8", title: "ช้อปปี้", kind: "once", category: "ช้อปปิ้ง", income: 0, expense: 1000, paid: false },
   { id: "9", title: "รถมอเตอร์ไซค์", kind: "once", category: "ยานพาหนะ", income: 0, expense: 2000, paid: true, paidDate: "2026-12-05" },

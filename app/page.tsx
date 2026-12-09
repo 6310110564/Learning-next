@@ -4,9 +4,9 @@ import SummaryCard from "./components/Card/SummaryCard";
 import BalanceCard from "./components/Card/BalanceCard";
 import TitleCard from "./components/Card/TitleCard";
 import Card from "./components/Common/Card";
-import { useState } from "react";
-import type { Transaction } from "./types/transaction";
-import { MOCK_PLAN_ROWS, paidRowsToTransactions } from "./lib/plan";
+import { paidRowsToTransactions } from "./lib/plan";
+import { usePlan } from "./lib/PlanContext";
+import { useTransactions } from "./lib/TransactionContext";
 import RecentTransactions from "./components/Transaction/RecentTransactions";
 import AddTransactionForm from "./components/Form/AddTransactionForm";
 
@@ -42,14 +42,14 @@ export default function Home() {
     percent: 50,
   };
 
-  // ใช้ข้อมูลชุดเดียวกับแผนรายเดือน แสดงเฉพาะรายการที่ติ๊กจ่ายแล้ว
-  const defaultTransactions = paidRowsToTransactions(MOCK_PLAN_ROWS);
+  // ใช้ข้อมูลชุดเดียวกับแผนรายเดือน (จาก PlanProvider) แสดงเฉพาะรายการที่ติ๊กจ่ายแล้ว
+  const { rows } = usePlan();
 
-  const [data, setData] = useState(defaultTransactions);
+  // รายการที่จดเองจากฟอร์ม (จาก TransactionProvider บันทึกลง localStorage)
+  const { transactions, addTransaction } = useTransactions();
 
-  const addTransaction = (t: Transaction) => {
-    setData((prev) => [t, ...prev]);
-  };
+  // รวมสองแหล่ง แล้วเรียงวันที่ใหม่สุดก่อน
+  const data = [...transactions, ...paidRowsToTransactions(rows)].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="mx-auto w-full max-w-[1400px]">
