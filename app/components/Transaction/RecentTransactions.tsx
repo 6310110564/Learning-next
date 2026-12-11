@@ -4,7 +4,12 @@ import type { Transaction } from "../../types/transaction";
 const formatDate = (date: string) =>
   new Date(`${date}T00:00:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" });
 
-export default function RecentTransactions({ items }: { items: Transaction[] }) {
+type RecentTransactionsProps = {
+  items: Transaction[];
+  onDelete?: (item: Transaction) => void;
+};
+
+export default function RecentTransactions({ items, onDelete }: RecentTransactionsProps) {
 
   const groups = items.reduce<Record<string, Transaction[]>>((acc, t) => {
     (acc[t.date] ??= []).push(t);
@@ -25,7 +30,7 @@ export default function RecentTransactions({ items }: { items: Transaction[] }) 
           <p className="text-sm text-muted">{formatDate(date)}</p>
           <ul>
             {list.map((item) => (
-              <TransactionItem key={item.id} item={item} />
+              <TransactionItem key={item.id} item={item} onDelete={onDelete} />
             ))}
           </ul>
         </div>

@@ -10,6 +10,7 @@ import { useTransactions } from "./lib/TransactionContext";
 import { useMonth } from "./lib/useMonth";
 import RecentTransactions from "./components/Transaction/RecentTransactions";
 import AddTransactionForm from "./components/Form/AddTransactionForm";
+import type { Transaction } from "./types/transaction";
 
 // export type TransactionType = "income" | "expense";
 
@@ -25,8 +26,21 @@ import AddTransactionForm from "./components/Form/AddTransactionForm";
 export default function Home() {
   const month = useMonth(); // "2026-12" จาก URL
 
-  const { getRows } = usePlan();
-  const { transactions, addTransaction } = useTransactions();
+  const { getRows, updateRow } = usePlan();
+  const { transactions, addTransaction, deleteTransaction } = useTransactions();
+
+  // ลบรายการ — มี 2 แบบ:
+  // 1) มาจากแผน (id ขึ้นต้น "plan-") → ไม่ลบบรรทัดในแผน แค่ยกเลิก "จ่ายแล้ว"
+  // 2) จดเองจากฟอร์ม → ลบทิ้ง
+  const handleDelete = (item: Transaction) => {
+    if (item.id.startsWith("plan-")) {
+      if (!confirm(`"${item.title}" มาจากแผนรายเดือน\nต้องการยกเลิกสถานะ "จ่ายแล้ว" มั้ย?`)) return;
+      updateRow(month, item.id.replace("plan-", ""), { paid: false, paidDate: undefined });
+    } else {
+      if (!confirm(`ลบ "${item.title}" ใช่มั้ย?`)) return;
+      deleteTransaction(item.id);
+    }
+  };
 
   // เฉพาะเดือนที่เลือก: รายการที่จดเอง + รายการในแผนที่จ่ายแล้ว เรียงใหม่สุดก่อน
   const data = [
@@ -75,7 +89,7 @@ export default function Home() {
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
         <div className="md:col-span-8">
-          <RecentTransactions items={data} />
+          <RecentTransactions items={data} onDelete={handleDelete} />
         </div>
 
         <Card className="md:col-span-4">
